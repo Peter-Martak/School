@@ -76,11 +76,12 @@ public class Main {
     //sort students by average grades
     public static void sortStudentsByGrades(List<Student> students) {
         System.out.println("Sort student by average grade");
-        Map<Student, Double> avgGrades = new HashMap<>();
-        for (Student student : students) {
-            double avg = student.calculateAVG();
-            avgGrades.put(student, avg);
-        }
+
+        //Create map with Stream
+        Map<Student, Double> avgGrades = students.stream()
+                                                    .collect(Collectors.toMap(student -> student,
+                                                            Student::calculateAVG));
+
         Map<Student, Double> sorted = avgGrades.entrySet().stream()
                 .sorted(Map.Entry.comparingByValue())
                 .collect(Collectors.toMap(
@@ -89,7 +90,6 @@ public class Main {
                         (e1, e2) -> e1,
                         LinkedHashMap::new
                 ));
-
         sorted.entrySet().
                 forEach(entry -> System.out.println(entry.getKey() + " - " +
                         String.format("%.2f", entry.getValue())));
@@ -98,11 +98,9 @@ public class Main {
     //sorted subjects by average grade
     public static void sortSubjects(List<Subject> subjects){
         System.out.println("Sort subject by average grade");
-        Map<Subject, Double> subjectAvg = new HashMap<>();
-        for (Subject subject : subjects){
-            double avg = subject.calculateAVG();
-            subjectAvg.put(subject, avg);
-        }
+        Map<Subject, Double> subjectAvg = subjects.stream()
+                                                    .collect(Collectors.toMap(subject -> subject,
+                                                            Subject::calculateAVG));
 
         Map<Subject, Double> sorted = subjectAvg.entrySet().stream()
                 .sorted(Map.Entry.comparingByValue())
@@ -118,7 +116,9 @@ public class Main {
                         String.format("%.2f", entry.getValue())));
     }
 
+    //sorted clazz by average grade
     public static void sortClazz(List<Clazz> clazzes){
+        System.out.println("Sort clazz by average grade");
         Map<Clazz, Double> clazzAVG = new HashMap<>();
         for (Clazz clazz : clazzes){
             List<Integer> grades = new ArrayList<>();
@@ -142,8 +142,50 @@ public class Main {
                 forEach(entry -> System.out.println(entry.getKey() + " " +
                         String.format("%.2f", entry.getValue())));
 
-
     }
-
 }
 
+//sort students by average grades
+    /*public static void sortStudentsByGrades(List<Student> students) {
+        System.out.println("Sort student by average grade");
+        Map<Student, Double> avgGrades = new HashMap<>();
+        for (Student student : students) {
+            double avg = student.calculateAVG();
+            avgGrades.put(student, avg);
+        }
+        Map<Student, Double> sorted = avgGrades.entrySet().stream()
+                .sorted(Map.Entry.comparingByValue())
+                .collect(Collectors.toMap(
+                        Map.Entry::getKey,
+                        Map.Entry::getValue,
+                        (e1, e2) -> e1,
+                        LinkedHashMap::new
+                ));
+
+        sorted.entrySet().
+                forEach(entry -> System.out.println(entry.getKey() + " - " +
+                        String.format("%.2f", entry.getValue())));
+    }*/
+
+//sorted subjects by average grade
+/*public static void sortSubjects(List<Subject> subjects){
+    System.out.println("Sort subject by average grade");
+    Map<Subject, Double> subjectAvg = new HashMap<>();
+    for (Subject subject : subjects){
+        double avg = subject.calculateAVG();
+        subjectAvg.put(subject, avg);
+    }
+
+    Map<Subject, Double> sorted = subjectAvg.entrySet().stream()
+            .sorted(Map.Entry.comparingByValue())
+            .collect(Collectors.toMap(
+                    Map.Entry::getKey,
+                    Map.Entry::getValue,
+                    (e1, e2) -> e1,
+                    LinkedHashMap::new
+            ));
+
+    sorted.entrySet().
+            forEach(entry -> System.out.println(entry.getKey() + " " +
+                    String.format("%.2f", entry.getValue())));
+}*/

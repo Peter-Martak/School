@@ -8,9 +8,13 @@ public class Clazz {
     private Teacher teacher;
     private List<Student> students = new ArrayList<>();
 
-    public Clazz(String name, Teacher teacher) {
+    public Clazz(String name, Teacher teacher) throws Exception {
         this.name = name;
-        this.teacher = teacher;
+        if(teacher.getClazz() != null){
+            throw new Exception("Teacher " + teacher.getName() + " has already clazz");
+        }else {
+            teacher.setClazz(this);
+        }
     }
 
     public List<Student> getStudents() {
@@ -18,17 +22,13 @@ public class Clazz {
     }
 
 
-    public void addStudent(Student student){
-        try {
+    public void addStudent(Student student) throws Exception {
             if (student.getClazz() != null){
                 throw new Exception("Student: " + student.getName() + " has already clazz");
             }else {
                 this.students.add(student);
                 student.setClazz(this);
             }
-        }catch (Exception e){
-            System.out.println(e.getMessage());
-        }
     }
 
     public void printClazz(){

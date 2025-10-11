@@ -7,6 +7,20 @@ public class Teacher {
     private String name;
     private final List<Subject> subjects = new ArrayList<>();
 
+    private Clazz clazz;
+
+    public String getName() {
+        return name;
+    }
+
+    public Clazz getClazz() {
+        return clazz;
+    }
+
+    public void setClazz(Clazz clazz) {
+        this.clazz = clazz;
+    }
+
     public Teacher(String name){
         this.name = name;
     }
@@ -21,6 +35,6 @@ public class Teacher {
     }
 
     public void printSubject(){
-        System.out.println("Name " + name + " subjects: " + subjects);
+        System.out.println("Name " + name + " subjects: " + subjects + " " + clazz);
     }
 }

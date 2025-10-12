@@ -99,8 +99,8 @@ public class Main {
     public static void sortSubjects(List<Subject> subjects){
         System.out.println("Sort subject by average grade");
         Map<Subject, Double> subjectAvg = subjects.stream()
-                                                    .collect(Collectors.toMap(subject -> subject,
-                                                            Subject::calculateAVG));
+                                                    .collect(Collectors.toMap(subject -> subject,           //KEY IN MAP
+                                                            Subject::calculateAVG));                        //VALUE IN MAP
 
         Map<Subject, Double> sorted = subjectAvg.entrySet().stream()
                 .sorted(Map.Entry.comparingByValue())
@@ -119,15 +119,21 @@ public class Main {
     //sorted clazz by average grade
     public static void sortClazz(List<Clazz> clazzes){
         System.out.println("Sort clazz by average grade");
-        Map<Clazz, Double> clazzAVG = new HashMap<>();
-        for (Clazz clazz : clazzes){
-            List<Integer> grades = new ArrayList<>();
-            for (Student student : clazz.getStudents()){
-                grades.addAll(student.getGradesFromSubject().values().stream().flatMap(List::stream).toList());
-            }
-            double avg = grades.stream().mapToInt(n -> n).average().getAsDouble();
-            clazzAVG.put(clazz, avg);
-        }
+
+        //Create Map with Stream
+        Map<Clazz, Double> clazzAVG =
+                clazzes.stream().collect(Collectors.toMap(clazz -> clazz,                            //Key in MAP
+                                                            clazz -> clazz                          //VALUE in MAP
+                                                                    .getStudents()
+                                                                    .stream()
+                                                                    .flatMap(student -> student
+                                                                            .getGradesFromSubject()
+                                                                            .values()
+                                                                            .stream())
+                                                                    .flatMap(List::stream)
+                                                                    .mapToInt(n -> n)
+                                                                    .average()
+                                                                    .getAsDouble()));
 
         Map<Clazz, Double> sorted = clazzAVG.entrySet().stream()
                 .sorted(Map.Entry.comparingByValue())
@@ -189,3 +195,33 @@ public class Main {
             forEach(entry -> System.out.println(entry.getKey() + " " +
                     String.format("%.2f", entry.getValue())));
 }*/
+
+//sorted clazz by average grade
+/*public static void sortClazz(List<Clazz> clazzes){
+    System.out.println("Sort clazz by average grade");
+    Map<Clazz, Double> clazzAVG = new HashMap<>();
+    for (Clazz clazz : clazzes){
+        List<Integer> grades = new ArrayList<>();
+        for (Student student : clazz.getStudents()){
+            grades.addAll(student.getGradesFromSubject().values().stream().flatMap(List::stream).toList());
+        }
+        double avg = grades.stream().mapToInt(n -> n).average().getAsDouble();
+        clazzAVG.put(clazz, avg);
+    }
+
+    Map<Clazz, Double> sorted = clazzAVG.entrySet().stream()
+            .sorted(Map.Entry.comparingByValue())
+            .collect(Collectors.toMap(
+                    Map.Entry::getKey,
+                    Map.Entry::getValue,
+                    (e1, e2) -> e1,
+                    LinkedHashMap::new
+            ));
+
+    sorted.entrySet().
+            forEach(entry -> System.out.println(entry.getKey() + " " +
+                    String.format("%.2f", entry.getValue())));
+
+}*/
+
+
